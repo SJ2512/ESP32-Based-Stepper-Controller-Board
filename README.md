@@ -1,4 +1,4 @@
-# ESP32 Stepper Carrier PCB
+# ESP32 Based Stepper Controller Board
 
 A 2-layer board (95 x 40 mm) that holds an ESP32 DevKit V1 and two A4988 stepper drivers. It currently runs on my self-balancing robot.
 
@@ -8,13 +8,24 @@ I first tried building this on a zero board. There were too many wires, so I des
 
 ## What is on the board
 
-- Two A4988 drivers, each with a switch on its enable pin
+- Two A4988 drivers
 - Two JST connectors for the stepper motors
-- Mini360 buck converter, set to 3.3 V, running from the 12 V input
-- A switch between the 3.3 V supply and the ESP32 (I have run the ESP32 from the buck; at the moment I power it from my laptop over USB)
+- Mini360 buck converter that makes 3.3 V from the 12 V input
 - Battery voltage measurement through a 1:4 resistor divider
 - Four LEDs for battery level and status
 - I2C header (SCL, SDA, 3.3 V, GND)
+
+## Pin connections
+
+| Function | ESP32 GPIO |
+|---|---|
+| Stepper 1 STEP, DIR | 32, 33 |
+| Stepper 1 MS1, MS2, MS3 | 16, 17, 18 |
+| Stepper 2 STEP, DIR | 25, 26 |
+| Stepper 2 MS1, MS2, MS3 | 19, 4, 13 |
+| I2C SDA, SCL | 21, 22 |
+| Battery voltage | 34 |
+| LEDs 1 to 4 | 27, 14, 23, 2 |
 
 ## Parts
 
@@ -28,7 +39,6 @@ I first tried building this on a zero board. There were too many wires, so I des
 | LED (any colour) | 4 |
 | 0.1 µF ceramic capacitor | 5 |
 | 220 µF electrolytic capacitor | 2 |
-| Small switch | 3 |
 | Screw terminal | 1 |
 | JST connector (stepper motors) | 2 |
 
@@ -40,7 +50,7 @@ I first tried building this on a zero board. There were too many wires, so I des
 
 ## Known problem
 
-Some driver holes were too small and a few were slightly out of place, so I connected the drivers with cut resistor legs. If you use these Gerbers, fix the driver footprint first.
+The A4988 footprint is wrong in this version: the pins are spaced 2.74 mm apart instead of 2.54 mm, the two rows are 13.5 mm apart instead of 12.7 mm, and the 0.65 mm holes are too small for header pins. I connected the drivers with cut resistor legs. If you use these Gerbers, fix the footprint first.
 
 ## Files
 
